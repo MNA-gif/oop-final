@@ -5,7 +5,7 @@ public class Fish : MonoBehaviour
 {
     [SerializeField] private float damage = 20f;
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter(Collider other)
     {
         Diver diver = other.GetComponent<Diver>();
         if (diver == null)

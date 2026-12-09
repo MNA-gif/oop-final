@@ -1,6 +1,6 @@
 # Dalgıç (Oxygen Diver)
 
-A 2D underwater game: the diver moves with the arrow keys (or WASD) and must collect air bubbles to keep its oxygen up while avoiding fish, which take oxygen away. Oxygen also runs out slowly over time.
+A 3D underwater game in side view: the diver moves with the arrow keys (or WASD) and must collect air bubbles to keep its oxygen up while avoiding fish, which take oxygen away. Oxygen also runs out slowly over time.
 
 ## Roles
 

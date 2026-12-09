@@ -49,7 +49,7 @@ public class Diver : MonoBehaviour
             return;
         }
 
-        // Read the keyboard (arrows or WASD) and move in 2D.
+        // Read the keyboard (arrows or WASD) and move in the X/Y plane (side view, Z stays fixed).
         Vector2 direction = Vector2.zero;
         if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
         {
