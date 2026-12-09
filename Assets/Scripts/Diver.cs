@@ -1,0 +1,92 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// MAIN CHARACTER: the diver the player moves with the keyboard.
+// It owns the protected value: Oxygen.
+public class Diver : MonoBehaviour
+{
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float maxOxygen = 100f;
+    [SerializeField] private float startOxygen = 100f;
+    [SerializeField] private float oxygenLossPerSecond = 2f;
+
+    private float oxygen;
+
+    // PROTECTED VALUE. Only this class can change it.
+    // The setter keeps it between 0 and maxOxygen (the guard).
+    public float Oxygen
+    {
+        get { return oxygen; }
+        private set
+        {
+            if (value < 0f)
+            {
+                value = 0f;
+            }
+            if (value > maxOxygen)
+            {
+                value = maxOxygen;
+            }
+            oxygen = value;
+        }
+    }
+
+    // CALCULATED PROPERTY (get only). It is computed from Oxygen, never set directly.
+    public bool IsDrowning
+    {
+        get { return oxygen <= 0f; }
+    }
+
+    void Start()
+    {
+        Oxygen = startOxygen;
+    }
+
+    void Update()
+    {
+        if (Keyboard.current == null)
+        {
+            return;
+        }
+
+        // Read the keyboard (arrows or WASD) and move in 2D.
+        Vector2 direction = Vector2.zero;
+        if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
+        {
+            direction.x -= 1f;
+        }
+        if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
+        {
+            direction.x += 1f;
+        }
+        if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed)
+        {
+            direction.y += 1f;
+        }
+        if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed)
+        {
+            direction.y -= 1f;
+        }
+
+        transform.Translate(direction * moveSpeed * Time.deltaTime);
+
+        // Oxygen slowly runs out over time.
+        Oxygen -= oxygenLossPerSecond * Time.deltaTime;
+        if (IsDrowning)
+        {
+            Debug.Log("Oxygen is empty - game over");
+        }
+    }
+
+    // Called by air bubbles (increases oxygen).
+    public void Refill(float amount)
+    {
+        Oxygen += amount;
+    }
+
+    // Called by fish (decreases oxygen).
+    public void TakeDamage(float amount)
+    {
+        Oxygen -= amount;
+    }
+}
