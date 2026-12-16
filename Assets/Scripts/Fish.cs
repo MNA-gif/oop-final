@@ -1,19 +1,9 @@
-using UnityEngine;
-
-// DECREASES the diver's oxygen when the diver touches it.
-public class Fish : MonoBehaviour
+// CHILD of SeaObject: DECREASES the diver's oxygen.
+public class Fish : SeaObject
 {
-    [SerializeField] private float damage = 20f;
-
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(Diver diver)
     {
-        Diver diver = other.GetComponent<Diver>();
-        if (diver == null)
-        {
-            return;
-        }
-
-        diver.TakeDamage(damage);
-        Destroy(gameObject);
+        base.Apply(diver);
+        diver.TakeDamage(amount);
     }
 }
