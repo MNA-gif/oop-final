@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881e97ca7ac2171735ca73548237ba1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  damage: 20
+  amount: 20
 --- !u!54 &7455536
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -583,7 +583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881e97ca7ac2171735ca73548237ba1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  damage: 20
+  amount: 20
 --- !u!54 &279190689
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -737,7 +737,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881e97ca7ac2171735ca73548237ba1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  damage: 20
+  amount: 20
 --- !u!54 &311158011
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1268,7 +1268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bubble
   bubbleName: Air Bubble
-  oxygenAmount: 15
+  amount: 15
 --- !u!54 &523182870
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1422,7 +1422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881e97ca7ac2171735ca73548237ba1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  damage: 20
+  amount: 20
 --- !u!54 &578507983
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1577,7 +1577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bubble
   bubbleName: Air Bubble
-  oxygenAmount: 15
+  amount: 15
 --- !u!54 &647414162
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1901,7 +1901,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bubble
   bubbleName: Air Bubble
-  oxygenAmount: 15
+  amount: 15
 --- !u!54 &1389279642
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2056,7 +2056,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bubble
   bubbleName: Air Bubble
-  oxygenAmount: 15
+  amount: 15
 --- !u!54 &1449436183
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2210,7 +2210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881e97ca7ac2171735ca73548237ba1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  damage: 20
+  amount: 20
 --- !u!54 &1656926581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2365,7 +2365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bubble
   bubbleName: Air Bubble
-  oxygenAmount: 15
+  amount: 15
 --- !u!54 &1706395380
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2639,7 +2639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881e97ca7ac2171735ca73548237ba1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  damage: 20
+  amount: 20
 --- !u!54 &1814324920
 Rigidbody:
   m_ObjectHideFlags: 0
