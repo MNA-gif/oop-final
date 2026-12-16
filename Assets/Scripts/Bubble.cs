@@ -1,28 +1,22 @@
 using UnityEngine;
 
-// INCREASES the diver's oxygen when the diver touches it.
-public class Bubble : MonoBehaviour
+// CHILD of SeaObject: INCREASES the diver's oxygen.
+public class Bubble : SeaObject
 {
     [SerializeField] private string bubbleName = "Air Bubble";
-    [SerializeField] private float oxygenAmount = 15f;
 
     private AirBubble data;
 
     void Awake()
     {
         // Create the data object with "new" from the Inspector values.
-        data = new AirBubble(bubbleName, oxygenAmount);
+        // "amount" comes from the base class (protected).
+        data = new AirBubble(bubbleName, amount);
     }
 
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(Diver diver)
     {
-        Diver diver = other.GetComponent<Diver>();
-        if (diver == null)
-        {
-            return;
-        }
-
+        base.Apply(diver);
         diver.Refill(data.OxygenAmount);
-        Destroy(gameObject);
     }
 }
