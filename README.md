@@ -9,3 +9,9 @@ A 3D underwater game in side view: the diver moves with the arrow keys (or WASD)
 - **Decreases it:** `Fish` (`Assets/Scripts/Fish.cs`), and the time drain in `Diver`.
 - **Increases it:** `Bubble` (`Assets/Scripts/Bubble.cs`), an air bubble pickup.
 - **Data class:** `AirBubble` (`Assets/Scripts/AirBubble.cs`), a plain C# class with a constructor `AirBubble(name, oxygenAmount)`. `Bubble` creates one with `new`.
+
+## Step 2: Inheritance
+
+- **Base class:** `SeaObject` (`Assets/Scripts/SeaObject.cs`), inherits from `MonoBehaviour`. The touch code (`OnTriggerEnter`, `GetComponent`, `Destroy`) is written only here. It has a `protected float amount` field and a `protected virtual void Apply(Diver diver)` method.
+- **Child classes:** `Bubble : SeaObject` overrides `Apply` to refill oxygen. `Fish : SeaObject` overrides `Apply` to take oxygen away.
+- **base.Apply():** both children call `base.Apply(diver)` first (it logs the touch), then add their own effect.
