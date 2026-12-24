@@ -13,7 +13,7 @@ A small 3D underwater game seen from the side. You control a diver with the arro
 | `Assets/Scripts/Diver.cs` | `Diver` | `private float oxygen` + property `Oxygen` with `private set` that keeps the value between 0 and `maxOxygen` | Encapsulation, property with a guard |
 | `Assets/Scripts/ScoreBoard.cs` | `ScoreBoard` | `private int points` + property `Points` with `private set` that keeps the value between 0 and `maxPoints` | Encapsulation, property with a guard |
 | `Assets/Scripts/Diver.cs` | `Diver` | `IsDrowning` (get only, calculated from `oxygen`), `Score` (get only) | Calculated (read-only) property |
-| All scripts | All classes | Every field is `private`, `protected` or `[SerializeField] private`. No public fields. | Encapsulation, access modifiers |
+| All scripts in `Assets/Scripts/` (the only scripts in the project) | All classes | Every field is `private`, `protected` or `[SerializeField] private`. No public fields. | Encapsulation, access modifiers |
 
 ### 2. At least 1 normal C# class with a constructor with parameters, used in the game
 
@@ -46,7 +46,8 @@ A small 3D underwater game seen from the side. You control a diver with the arro
 | `Assets/Scripts/SeaObject.cs` | `SeaObject` | `public abstract class SeaObject` with `public abstract string Describe();` | Abstract class, abstract method |
 | `Assets/Scripts/Bubble.cs`, `Fish.cs`, `Treasure.cs` | `Bubble`, `Fish`, `Treasure` | Each one must `override Describe()` with its own text. `GameManager.Start()` calls it through the same list. | Overriding an abstract method |
 | `Assets/Scripts/IScoreable.cs` | `IScoreable` | `interface IScoreable { int ScoreValue { get; } }` | Interface |
-| `Assets/Scripts/Bubble.cs`, `Treasure.cs` | `Bubble : SeaObject, IScoreable`, `Treasure : SeaObject, IScoreable` | Both implement `ScoreValue` and give points with it. `Fish` does not implement it. | Implementing an interface in 2 classes |
+| `Assets/Scripts/Bubble.cs`, `Treasure.cs` | `Bubble : SeaObject, IScoreable`, `Treasure : SeaObject, IScoreable` | Both implement `ScoreValue` and pass themselves with `diver.AddScore(this)`. `Fish` does not implement it. | Implementing an interface in 2 classes |
+| `Assets/Scripts/Diver.cs` | `Diver` | `AddScore(IScoreable item)` takes the interface type and reads `item.ScoreValue`, so it works for any class that is `IScoreable`. | Using an interface as a type |
 
 ### 6. At least 6 of your own classes, no single class that does everything
 
