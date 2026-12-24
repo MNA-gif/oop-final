@@ -2,15 +2,19 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // MAIN CHARACTER: the diver the player moves with the keyboard.
-// It owns the protected value: Oxygen.
+// It owns the protected value: Oxygen. The score is kept by a ScoreBoard object.
 public class Diver : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float maxOxygen = 100f;
     [SerializeField] private float startOxygen = 100f;
     [SerializeField] private float oxygenLossPerSecond = 2f;
+    [SerializeField] private int maxScore = 9999;
 
     private float oxygen;
+
+    // The score is kept by a separate normal C# class (ScoreBoard).
+    private ScoreBoard scoreBoard;
 
     // PROTECTED VALUE. Only this class can change it.
     // The setter keeps it between 0 and maxOxygen (the guard).
@@ -37,9 +41,16 @@ public class Diver : MonoBehaviour
         get { return oxygen <= 0f; }
     }
 
+    // Read-only view of the score for other classes (GameManager shows it).
+    public int Score
+    {
+        get { return scoreBoard.Points; }
+    }
+
     void Start()
     {
         Oxygen = startOxygen;
+        scoreBoard = new ScoreBoard(maxScore);
     }
 
     void Update()
@@ -72,10 +83,6 @@ public class Diver : MonoBehaviour
 
         // Oxygen slowly runs out over time.
         Oxygen -= oxygenLossPerSecond * Time.deltaTime;
-        if (IsDrowning)
-        {
-            Debug.Log("Oxygen is empty - game over");
-        }
     }
 
     // Called by air bubbles (increases oxygen).
@@ -88,5 +95,11 @@ public class Diver : MonoBehaviour
     public void TakeDamage(float amount)
     {
         Oxygen -= amount;
+    }
+
+    // Called by IScoreable objects (Bubble, Treasure).
+    public void AddScore(int points)
+    {
+        scoreBoard.Add(points);
     }
 }
