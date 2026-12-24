@@ -29,7 +29,7 @@ public class Bubble : SeaObject, IScoreable
     {
         base.Apply(diver);
         diver.Refill(data.OxygenAmount);
-        diver.AddScore(ScoreValue);
+        diver.AddScore(this);
     }
 
     // Bubbles rise. When one reaches the top, it starts again at the bottom.

@@ -98,8 +98,10 @@ public class Diver : MonoBehaviour
     }
 
     // Called by IScoreable objects (Bubble, Treasure).
-    public void AddScore(int points)
+    // The parameter type is the INTERFACE, so Diver does not need to know
+    // which class gave the points. Anything that is IScoreable works.
+    public void AddScore(IScoreable item)
     {
-        scoreBoard.Add(points);
+        scoreBoard.Add(item.ScoreValue);
     }
 }

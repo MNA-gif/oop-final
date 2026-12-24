@@ -16,7 +16,7 @@ public class Treasure : SeaObject, IScoreable
     protected override void Apply(Diver diver)
     {
         base.Apply(diver);
-        diver.AddScore(ScoreValue);
+        diver.AddScore(this);
     }
 
     public override string Describe()
